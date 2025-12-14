@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Master Vịt Vàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #FEF9C3; }
+        .font-duck { font-family: 'Fredoka', sans-serif; }
+        
+        /* Neo-Brutalism Styles */
+        .duck-border { border: 2px solid #000000; }
+        .duck-shadow { box-shadow: 4px 4px 0px 0px #000000; }
+        .duck-shadow-sm { box-shadow: 2px 2px 0px 0px #000000; }
+        
+        .duck-card {
+            background-color: white;
+            border: 2px solid #000000;
+            box-shadow: 4px 4px 0px 0px #000000;
+            border-radius: 1rem;
+        }
+
+        .duck-button {
+            background-color: #FACC15;
+            color: black;
+            font-weight: 700;
+            border: 2px solid #000000;
+            box-shadow: 4px 4px 0px 0px #000000;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .duck-button:hover {
+            background-color: #FDE047;
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px 0px #000000;
+        }
+        .duck-button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+        
+        .duck-input {
+            border: 2px solid #000000;
+            border-radius: 0.75rem;
+            width: 100%;
+            padding: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .duck-input:focus { box-shadow: 4px 4px 0px 0px #FACC15; }
+
+        .tab-btn.active {
+            background-color: #FACC15;
+            box-shadow: 4px 4px 0px 0px #000000;
+            transform: translateY(-2px);
+        }
+        
+        /* Hide sections by default */
+        .section-content { display: none; }
+        .section-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-900 pb-20">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 px-4 py-6">
+        <div class="max-w-5xl mx-auto bg-white border-2 border-black rounded-full px-6 py-3 flex justify-between items-center duck-shadow">
+            <div class="flex items-center gap-3">
+                <div class="bg-yellow-400 p-2 rounded-lg border-2 border-black">
+                    <i class="fa-solid fa-briefcase text-black text-xl"></i>
+                </div>
+                <h1 class="text-xl md:text-2xl font-black tracking-tight font-duck">CV Master <span class="text-yellow-600">Vịt Vàng</span></h1>
+            </div>
+            <div class="hidden md:block text-xs font-bold bg-gray-100 px-3 py-1 rounded-full border border-black">v2.0 HTML Edition</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4">
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-4 mb-8 justify-center md:justify-start">
+            <button onclick="switchTab('review')" id="tab-review" class="tab-btn active flex items-center gap-2 px-6 py-3 rounded-xl font-black border-2 border-black bg-white hover:bg-gray-50 transition-all">
+                <i class="fa-solid fa-file-lines"></i> 1. Đánh giá CV
+            </button>
+            <button onclick="switchTab('match')" id="tab-match" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-black border-2 border-black bg-white hover:bg-gray-50 transition-all">
+                <i class="fa-solid fa-magnifying-glass"></i> 2. So khớp JD
+            </button>
+            <button onclick="switchTab('interview')" id="tab-interview" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-black border-2 border-black bg-white hover:bg-gray-50 transition-all">
+                <i class="fa-solid fa-comments"></i> 3. Phỏng vấn
+            </button>
+        </div>
+
+        <!-- SECTION 1: REVIEW -->
+        <div id="review" class="section-content active">
+            <div class="duck-card p-6 mb-6">
+                <h3 class="text-xl font-black mb-4 font-duck"><i class="fa-solid fa-pen-to-square"></i> Dán nội dung CV của bạn vào đây:</h3>
+                <textarea id="cv-input" rows="8" class="duck-input font-mono text-sm mb-4" placeholder="Ví dụ: Nguyễn Văn A, Kinh nghiệm 2 năm Java..."></textarea>
+                <div class="flex justify-end">
+                    <button onclick="analyzeCV()" class="duck-button px-8 py-3 rounded-lg flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Phân tích ngay
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Result Box (Hidden initially) -->
+            <div id="review-result" class="hidden animate-in fade-in">
+                <!-- Result content injected via JS -->
+            </div>
+        </div>
+
+        <!-- SECTION 2: MATCH JD -->
+        <div id="match" class="section-content">
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="duck-card p-4">
+                    <label class="font-bold block mb-2">1. Nội dung CV</label>
+                    <textarea id="match-cv" rows="6" class="duck-input text-sm" placeholder="Paste CV vào đây..."></textarea>
+                </div>
+                <div class="duck-card p-4">
+                    <label class="font-bold block mb-2">2. Nội dung JD (Tin tuyển dụng)</label>
+                    <textarea id="match-jd" rows="6" class="duck-input text-sm" placeholder="Paste yêu cầu công việc vào đây..."></textarea>
+                </div>
+            </div>
+            <div class="flex justify-center mb-6">
+                <button onclick="matchJob()" class="duck-button px-10 py-4 rounded-full text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-chart-simple"></i> So sánh độ khớp
+                </button>
+            </div>
+            <div id="match-result" class="hidden">
+                <!-- Match Result injected via JS -->
+            </div>
+        </div>
+
+        <!-- SECTION 3: INTERVIEW -->
+        <div id="interview" class="section-content">
+            <div class="duck-card p-8 text-center bg-white max-w-3xl mx-auto" id="interview-intro">
+                <div class="w-24 h-24 bg-yellow-300 border-2 border-black rounded-full flex items-center justify-center mx-auto mb-6 duck-shadow">
+                    <i class="fa-solid fa-microphone text-4xl"></i>
+                </div>
+                <h2 class="text-3xl font-black mb-4 font-duck">Phỏng vấn giả lập</h2>
+                <div class="max-w-xs mx-auto mb-6">
+                    <select id="industry-select" class="duck-input font-bold cursor-pointer">
+                        <option value="general">💼 Ngành chung</option>
+                        <option value="it">💻 Công nghệ (IT)</option>
+                        <option value="marketing">📢 Marketing</option>
+                        <option value="health">🏥 Y tế / Sức khỏe</option>
+                        <option value="education">🎓 Giáo dục</option>
+                    </select>
+                </div>
+                <button onclick="startInterview()" class="duck-button px-10 py-4 rounded-full text-lg">
+                    Bắt đầu ngay
+                </button>
+            </div>
+
+            <div id="interview-chat" class="hidden duck-card p-6 max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-6 border-b-2 border-gray-100 pb-4">
+                    <span class="font-bold text-gray-500" id="q-counter">Câu 1/4</span>
+                    <span class="bg-yellow-300 border border-black px-3 py-1 rounded text-xs font-bold uppercase" id="current-industry-badge">Ngành</span>
+                </div>
+                
+                <h3 id="question-text" class="text-2xl font-black mb-6 font-duck min-h-[80px]">...</h3>
+                
+                <textarea id="answer-input" rows="4" class="duck-input mb-4" placeholder="Nhập câu trả lời..."></textarea>
+                
+                <div class="flex justify-end">
+                    <button onclick="submitAnswer()" class="duck-button px-6 py-2 rounded-lg">Gửi câu trả lời <i class="fa-solid fa-paper-plane ml-1"></i></button>
+                </div>
+            </div>
+            
+            <div id="interview-feedback" class="hidden duck-card p-8 text-center max-w-3xl mx-auto">
+                <div class="w-20 h-20 bg-green-400 border-2 border-black rounded-full flex items-center justify-center mx-auto mb-4 duck-shadow-sm">
+                    <i class="fa-solid fa-check text-white text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-black mb-4 font-duck">Hoàn thành!</h2>
+                <p class="mb-6">Bạn đã trả lời hết các câu hỏi. Hãy tiếp tục luyện tập nhé!</p>
+                <button onclick="resetInterview()" class="duck-button px-6 py-2 rounded-lg">Làm lại</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- TAB LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'bg-yellow-400', 'duck-shadow'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.add('bg-white')); // Reset to white
+            
+            document.getElementById(tabId).classList.add('active');
+            const btn = document.getElementById('tab-' + tabId);
+            btn.classList.add('active');
+            btn.classList.remove('bg-white');
+        }
+
+        // --- REVIEW LOGIC ---
+        function analyzeCV() {
+            const text = document.getElementById('cv-input').value;
+            if(!text.trim()) return alert("Vui lòng nhập nội dung CV!");
+
+            let score = 50;
+            let feedbackHTML = "";
+            const wordCount = text.split(/\s+/).length;
+
+            if(wordCount < 50) {
+                feedbackHTML += `<div class='bg-red-100 p-3 rounded border-2 border-black mb-2 font-bold'><i class='fa-solid fa-triangle-exclamation'></i> CV quá ngắn. Hãy viết chi tiết hơn.</div>`;
+                score -= 10;
+            } else {
+                feedbackHTML += `<div class='bg-green-100 p-3 rounded border-2 border-black mb-2 font-bold'><i class='fa-solid fa-check'></i> Độ dài phù hợp.</div>`;
+                score += 10;
+            }
+
+            if(/@/.test(text) && /\d{9,}/.test(text)) {
+                feedbackHTML += `<div class='bg-green-100 p-3 rounded border-2 border-black mb-2 font-bold'><i class='fa-solid fa-check'></i> Đã có thông tin liên hệ.</div>`;
+                score += 20;
+            } else {
+                feedbackHTML += `<div class='bg-orange-100 p-3 rounded border-2 border-black mb-2 font-bold'><i class='fa-solid fa-triangle-exclamation'></i> Thiếu Email hoặc SĐT.</div>`;
+            }
+
+            if(/kinh nghiệm|làm việc|dự án/i.test(text)) {
+                score += 20;
+            } else {
+                feedbackHTML += `<div class='bg-red-100 p-3 rounded border-2 border-black mb-2 font-bold'><i class='fa-solid fa-xmark'></i> Thiếu mục Kinh nghiệm làm việc.</div>`;
+            }
+
+            const resultDiv = document.getElementById('review-result');
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <div class="duck-card p-6 bg-yellow-50">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-black font-duck">Kết quả chấm điểm</h3>
+                        <div class="text-4xl font-black bg-white border-2 border-black px-4 py-2 rounded-lg duck-shadow-sm">${score}/100</div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        ${feedbackHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MATCH LOGIC ---
+        function matchJob() {
+            const cv = document.getElementById('match-cv').value.toLowerCase();
+            const jd = document.getElementById('match-jd').value.toLowerCase();
+            
+            if(!cv || !jd) return alert("Vui lòng nhập cả CV và JD!");
+
+            // Simple keyword extraction (words > 4 chars)
+            const jdKeywords = jd.match(/[a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]{4,}/g) || [];
+            const uniqueKeywords = [...new Set(jdKeywords)];
+            
+            const matched = uniqueKeywords.filter(w => cv.includes(w));
+            const percent = uniqueKeywords.length > 0 ? Math.round((matched.length / uniqueKeywords.length) * 100) : 0;
+
+            const resultDiv = document.getElementById('match-result');
+            resultDiv.classList.remove('hidden');
+            
+            let colorClass = percent > 70 ? 'bg-green-400' : (percent > 40 ? 'bg-yellow-400' : 'bg-red-400');
+            
+            resultDiv.innerHTML = `
+                <div class="duck-card p-6 bg-white animate-in zoom-in">
+                    <h3 class="text-center font-black text-xl mb-2 font-duck">Mức độ phù hợp</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-6 border-2 border-black overflow-hidden mb-4">
+                        <div class="${colorClass} h-full transition-all duration-1000" style="width: ${percent}%"></div>
+                    </div>
+                    <p class="text-center font-bold text-2xl">${percent}%</p>
+                    <p class="text-center text-sm text-gray-500 mt-2">Hãy bổ sung các từ khóa trong JD vào CV để tăng điểm số!</p>
+                </div>
+            `;
+        }
+
+        // --- INTERVIEW LOGIC ---
+        const questionsDB = {
+            general: ["Giới thiệu bản thân?", "Điểm mạnh của bạn là gì?", "Tại sao bạn nghỉ việc ở công ty cũ?", "Mục tiêu 5 năm tới?"],
+            it: ["Bạn thạo ngôn ngữ lập trình nào?", "Kể về một bug khó nhất bạn từng fix?", "Bạn quản lý source code thế nào?", "OOP là gì?"],
+            marketing: ["Kể về chiến dịch thành công nhất của bạn?", "Bạn dùng công cụ gì để đo lường?", "Xu hướng marketing năm nay?", "Cách xử lý khủng hoảng truyền thông?"],
+            health: ["Làm sao bạn xử lý khi bệnh nhân khó tính?", "Kể về một ca cấp cứu bạn từng gặp?", "Y đức có ý nghĩa gì với bạn?", "Cách bạn chịu áp lực công việc?"],
+            education: ["Phương pháp dạy học của bạn là gì?", "Xử lý học sinh cá biệt thế nào?", "Làm sao để bài giảng thú vị hơn?", "Quan điểm về dạy thêm học thêm?"]
+        };
+        
+        let currentQIndex = 0;
+        let currentQuestions = [];
+
+        function startInterview() {
+            const industry = document.getElementById('industry-select').value;
+            currentQuestions = questionsDB[industry];
+            currentQIndex = 0;
+            
+            document.getElementById('interview-intro').classList.add('hidden');
+            document.getElementById('interview-chat').classList.remove('hidden');
+            document.getElementById('current-industry-badge').innerText = industry.toUpperCase();
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            document.getElementById('q-counter').innerText = `Câu ${currentQIndex + 1}/${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = currentQuestions[currentQIndex];
+            document.getElementById('answer-input').value = "";
+        }
+
+        function submitAnswer() {
+            const ans = document.getElementById('answer-input').value;
+            if(!ans) return alert("Hãy nhập câu trả lời!");
+            
+            if(currentQIndex < currentQuestions.length - 1) {
+                currentQIndex++;
+                showQuestion();
+            } else {
+                document.getElementById('interview-chat').classList.add('hidden');
+                document.getElementById('interview-feedback').classList.remove('hidden');
+            }
+        }
+
+        function resetInterview() {
+            document.getElementById('interview-feedback').classList.add('hidden');
+            document.getElementById('interview-intro').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
